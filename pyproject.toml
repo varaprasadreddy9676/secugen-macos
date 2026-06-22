@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "secugen-macos"
+version = "0.1.0"
+description = "macOS user-space library for SecuGen Hamster Pro 20 fingerprint scanner"
+readme = "README.md"
+license = { text = "LGPL-2.1-or-later" }
+keywords = ["fingerprint", "secugen", "biometric", "usb", "macos"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU Lesser General Public License v2 or later (LGPLv2+)",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: System :: Hardware :: Universal Serial Bus (USB)",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "pyusb>=1.2.1",
+    "numpy>=1.24",
+    "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "ruff"]
+
+[project.scripts]
+secugen-capture = "capture:main"
+
+[project.urls]
+Repository = "https://github.com/your-username/secugen-macos"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["secugen*"]
